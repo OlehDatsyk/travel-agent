@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyager — AI Travel Desk</title>
+  <meta name="description" content="Voyager, an AI travel agent for trip planning, budgets, weather, and itineraries." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>✈️</text></svg>" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <header class="ticket-header">
+      <div class="airline-mark">
+        <svg viewBox="0 0 32 32" class="plane-mark" aria-hidden="true">
+          <path d="M2 17.5 L28 8 L21 16 L28 24 L2 17.5 Z M13 15.5 L9 14 L11.5 12.5 L15.5 13.8 Z" fill="currentColor"/>
+        </svg>
+        <span class="airline-name">VOYAGER</span>
+      </div>
+      <div class="flight-code" id="flightCode">VG&nbsp;·&nbsp;AI&nbsp;TRAVEL&nbsp;DESK</div>
+      <button class="new-trip-btn" id="newSessionBtn" title="Start a new conversation">New Trip</button>
+    </header>
+
+    <div id="configBanner" class="config-banner" hidden>
+      <strong>Setup needed:</strong> the server has no <code>OPENAI_API_KEY</code> configured yet.
+      Add one to your <code>.env</code> file and restart the app. See <code>INSTRUCTION.md</code>.
+    </div>
+
+    <main class="boarding-pass" aria-live="polite">
+      <div class="route-strip">
+        <div class="route-endpoint">
+          <span class="code">ORIGIN</span>
+          <span class="sub">Where you are</span>
+        </div>
+        <div class="route-path" aria-hidden="true">
+          <svg viewBox="0 0 200 24" preserveAspectRatio="none">
+            <line x1="4" y1="12" x2="196" y2="12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5"/>
+          </svg>
+          <svg class="route-plane" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 17.5 L28 8 L21 16 L28 24 L2 17.5 Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="route-endpoint">
+          <span class="code">DREAM</span>
+          <span class="sub">Where you're going</span>
+        </div>
+      </div>
+
+      <div class="perforation" aria-hidden="true"></div>
+
+      <div class="chat-log" id="chatLog">
+        <div class="stamp-message assistant">
+          <div class="stamp-role">VOYAGER</div>
+          <div class="stamp-body">
+            Welcome aboard. Tell me where you're headed, when, and roughly what
+            you'd like to spend — I can plan the trip, compare destinations,
+            check the weather, suggest hotels &amp; flights, and build you a
+            full itinerary.
+            <br/><br/>
+            Try: <em>"Plan a 5-day trip to Lisbon in October, budget $1500, flying from New York."</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="typing-indicator" id="typingIndicator" hidden>
+        <span></span><span></span><span></span>
+        <em>Voyager is checking the manifest…</em>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <div class="stub-label">MESSAGE THE AGENT · SESSION <span id="sessionIdLabel">NEW</span></div>
+      <form id="composerForm" autocomplete="off">
+        <textarea
+          id="messageInput"
+          rows="2"
+          maxlength="4000"
+          placeholder="e.g. Compare Lisbon vs. Porto for a 5-day trip in October on a $1500 budget"
+          required
+        ></textarea>
+        <button type="submit" id="sendBtn">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 21 3l-6 18-3.5-7.5L3 11.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <div class="barcode" aria-hidden="true"></div>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
