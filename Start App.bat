@@ -3,9 +3,9 @@ setlocal EnableDelayedExpansion
 title Travel Agent - Startup
 cd /d "%~dp0"
 
-echo ============================================================
-echo   Travel Agent - Starting Up
-echo ============================================================
+echo ========================================================
+echo   Travel Agent - Starting Up (Was made by Oleh Datsyk)
+echo ========================================================
 echo.
 
 REM ---------------------------------------------------------------

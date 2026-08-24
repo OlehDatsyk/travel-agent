@@ -8,9 +8,9 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR" || exit 1
 
-echo "============================================================"
-echo "  Travel Agent - Starting Up"
-echo "============================================================"
+echo "========================================================"
+echo "  Travel Agent - Starting Up (Was made by Oleh Datsyk)"
+echo "========================================================"
 echo
 
 fail() {
