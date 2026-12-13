@@ -1,5 +1,9 @@
 # ✈️ Travel Agent
 
+> **Live demo:** [travel-agent-7564.onrender.com](https://travel-agent-7564.onrender.com) · **Repository:** [OlehDatsyk/travel-agent](https://github.com/OlehDatsyk/travel-agent)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 An AI travel agent built with **FastAPI**, **Clean Architecture**, and the **OpenAI
 Responses API**. It plans trips, compares destinations, optimizes budgets,
 suggests packing lists, analyzes weather, builds itineraries, and recommends
