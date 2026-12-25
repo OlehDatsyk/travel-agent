@@ -1,5 +1,7 @@
 # ✈️ Travel Agent
 
+[![CI](https://github.com/OlehDatsyk/travel-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/OlehDatsyk/travel-agent/actions/workflows/ci.yml)
+
 > **Live demo:** [travel-agent-7564.onrender.com](https://travel-agent-7564.onrender.com) · **Repository:** [OlehDatsyk/travel-agent](https://github.com/OlehDatsyk/travel-agent)
 >
 > Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
@@ -146,7 +148,8 @@ pytest
 ```
 
 Tests mock all external HTTP calls (OpenAI, weather, currency, geocoding),
-so the suite runs fully offline and deterministically.
+so the suite runs fully offline and deterministically. GitHub Actions runs
+`ruff check app tests` and `pytest` on every push and pull request to `main`.
 
 ## Linting
 
